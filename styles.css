@@ -189,6 +189,8 @@ nav.container{
   padding:16px 32px;
   font-size:16px;
 }
+/* The app button stands right under the headline, seen without scrolling. */
+.hero-ctas.hero-app{ margin-top:24px; }
 .hero-image{
   flex:1 1 340px;
   max-width:480px;
