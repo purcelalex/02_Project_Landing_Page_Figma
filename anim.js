@@ -287,8 +287,8 @@
   }
   soundBtn.addEventListener('click', function () {
     soundOn = !soundOn;
-    if (soundOn) { startAudio(); soundBtn.innerHTML = '&#128266;'; soundBtn.title = 'Mute'; }
-    else { stopAudio(); soundBtn.innerHTML = '&#128263;'; soundBtn.title = 'Enable ambient sound'; }
+    if (soundOn) { startAudio(); soundBtn.innerHTML = '&#128266;'; soundBtn.title = document.documentElement.lang === 'ro' ? 'Oprește sunetul' : 'Mute'; }
+    else { stopAudio(); soundBtn.innerHTML = '&#128263;'; soundBtn.title = document.documentElement.lang === 'ro' ? 'Pornește sunetul de fundal' : 'Enable ambient sound'; }
   });
 
   resize();

@@ -191,6 +191,12 @@ nav.container{
 }
 /* The app button stands right under the headline, seen without scrolling. */
 .hero-ctas.hero-app{ margin-top:24px; }
+/* Language switch, next to the menu (all pages, phone and computer). */
+.lang-switch{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:36px;border:1px solid var(--border);border-radius:10px;font-size:13px;font-weight:700;color:var(--teal)}
+.lang-switch:hover{border-color:var(--teal)}
+/* On a computer it sits at the end of the logo row, so the links keep one line. */
+@media (min-width: 1000px){ nav.container{position:relative} .lang-switch{position:absolute; right:24px; top:24px} }
+@media (max-width: 999px){ .lang-switch{margin-left:auto} .lang-switch + .menu-toggle{margin-left:10px} }
 .hero-image{
   flex:1 1 340px;
   max-width:480px;

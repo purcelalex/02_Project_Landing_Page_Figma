@@ -132,6 +132,52 @@ const datasets = {
   }
 };
 
+// Romanian page: only what is shown is translated; the data logic keeps the English values.
+const isRoPage = document.documentElement.lang === "ro";
+const roWords = {
+  "Customer contacts": "Contacte clienți",
+  "Sales orders": "Comenzi de vânzare",
+  "Customer ID": "ID client",
+  "Name": "Nume",
+  "Phone": "Telefon",
+  "Joined": "Înscris",
+  "Order ID": "ID comandă",
+  "Customer": "Client",
+  "Amount": "Suma",
+  "Order date": "Data comenzii",
+  "Entire row": "Tot rândul",
+  "Missing value": "Valoare lipsă",
+  "Review required": "De verificat",
+  "not provided": "nespecificat",
+  "Removed": "Șters",
+  "Empty": "Gol",
+  "Duplicate of row 2": "Dublură a rândului 2",
+  "Duplicate of row 5": "Dublură a rândului 5",
+  "Trimmed spaces and normalized name casing": "Spații eliminate și majuscule corectate în nume",
+  "Normalized email casing": "E-mail scris cu litere mici",
+  "Normalized phone format": "Format unic de telefon",
+  "Standardized date": "Dată în format unic",
+  "Removed display punctuation": "Semne de punctuație eliminate",
+  "Exact duplicate": "Dublură exactă",
+  "Trimmed surrounding space": "Spații de la capete eliminate",
+  "Standardized currency format": "Format unic al sumei",
+  "Normalized allowed value": "Valoare adusă la forma permisă",
+  "Standardized decimal and currency": "Zecimale și valută în format unic",
+  "Missing amount flagged": "Suma lipsă semnalată",
+  "Unknown status flagged": "Status necunoscut semnalat",
+  "Completeness": "Completitudine",
+  "Validity": "Validitate",
+  "Uniqueness": "Unicitate",
+  "Consistency": "Consecvență",
+  "Strong": "Foarte bine",
+  "Improved": "Îmbunătățit",
+  "Review items remain": "Mai sunt lucruri de verificat",
+  "Checking formats, duplicates and review items…": "Verific formatele, dublurile și ce trebuie revăzut…",
+  "Demo complete — review the cleaned preview and audit trail below.": "Gata — vezi mai jos datele curățate și jurnalul modificărilor."
+};
+const shown = (text) => (isRoPage && roWords[text]) || text;
+const counted = (n, en, one, many) => (isRoPage ? `${n} ${n === 1 ? one : n % 100 >= 1 && n % 100 <= 19 ? many : "de " + many}` : `${n} ${en}`);
+
 let activeDataset = "customers";
 let activeView = "before";
 let hasRun = false;
@@ -153,7 +199,7 @@ function renderTable() {
   dataset.columns.forEach((column) => {
     const th = document.createElement("th");
     th.scope = "col";
-    th.textContent = column;
+    th.textContent = shown(column);
     headRow.appendChild(th);
   });
   table.querySelector("thead").appendChild(headRow);
@@ -170,20 +216,22 @@ function renderTable() {
     tr.className = [rowHasCleaningIssues ? "row-has-issues" : "", isDuplicate ? "row-duplicate" : ""].filter(Boolean).join(" ");
     row.forEach((value, columnIndex) => {
       const td = document.createElement("td");
-      td.textContent = value || "—";
+      td.textContent = shown(value) || "—";
       const cellHasCleaningIssue = activeView === "before" && !isDuplicate && (
         dataset.issues.some(([r, c]) => r === rowIndex && c === columnIndex) ||
         Boolean(cleanedRow && value !== cleanedRow[columnIndex])
       );
       if (cellHasCleaningIssue) td.className = "cell-issue";
       if (activeView === "after" && value !== "Review required" && value !== "REVIEW") td.className = "cell-fixed";
-      td.title = value || "Missing value";
+      td.title = shown(value || "Missing value");
       tr.appendChild(td);
     });
     table.querySelector("tbody").appendChild(tr);
   });
 
-  table.querySelector("caption").textContent = `Synthetic ${dataset.title} data ${activeView} cleaning`;
+  table.querySelector("caption").textContent = isRoPage
+    ? `${shown(dataset.title)}: date inventate ${activeView === "before" ? "înainte de" : "după"} curățare`
+    : `Synthetic ${dataset.title} data ${activeView} cleaning`;
   document.getElementById("data-panel").setAttribute("aria-labelledby", `${activeView}-tab`);
 }
 
@@ -205,12 +253,12 @@ function renderResults() {
     card.className = "metric-card";
     const top = document.createElement("div");
     top.className = "metric-top";
-    const label = document.createElement("span"); label.textContent = name;
+    const label = document.createElement("span"); label.textContent = shown(name);
     const value = document.createElement("strong"); value.textContent = `${score}%`;
     top.append(label, value);
     const bar = document.createElement("div"); bar.className = "metric-bar";
     const fill = document.createElement("span"); fill.style.setProperty("--metric", `${score}%`); bar.appendChild(fill);
-    const note = document.createElement("small"); note.textContent = score >= 95 ? "Strong" : score >= 88 ? "Improved" : "Review items remain";
+    const note = document.createElement("small"); note.textContent = shown(score >= 95 ? "Strong" : score >= 88 ? "Improved" : "Review items remain");
     card.append(top, bar, note); metrics.appendChild(card);
   });
 
@@ -220,14 +268,14 @@ function renderResults() {
     const tr = document.createElement("tr");
     change.forEach((value, index) => {
       const td = document.createElement("td");
-      td.textContent = value;
+      td.textContent = shown(value);
       if (index === 2) td.className = "cell-issue";
       if (index === 3) td.className = "cell-fixed";
       tr.appendChild(td);
     });
     changeBody.appendChild(tr);
   });
-  document.getElementById("change-count").textContent = `${dataset.changes.length} changes`;
+  document.getElementById("change-count").textContent = counted(dataset.changes.length, "changes", "modificare", "modificări");
 }
 
 function resetDemo(datasetKey) {
@@ -235,9 +283,9 @@ function resetDemo(datasetKey) {
   activeView = "before";
   hasRun = false;
   const dataset = datasets[activeDataset];
-  document.getElementById("dataset-title").textContent = dataset.title;
-  document.getElementById("before-count").textContent = `${dataset.before.length} rows`;
-  document.getElementById("after-count").textContent = `${dataset.after.length} rows`;
+  document.getElementById("dataset-title").textContent = shown(dataset.title);
+  document.getElementById("before-count").textContent = counted(dataset.before.length, "rows", "rând", "rânduri");
+  document.getElementById("after-count").textContent = counted(dataset.after.length, "rows", "rând", "rânduri");
   beforeTab.setAttribute("aria-selected", "true");
   afterTab.setAttribute("aria-selected", "false");
   afterTab.disabled = true;
@@ -263,14 +311,14 @@ document.querySelectorAll(".dataset-card").forEach((button) => {
 runButton.addEventListener("click", () => {
   runButton.disabled = true;
   processingState.className = "processing-state is-processing";
-  processingState.textContent = "Checking formats, duplicates and review items…";
+  processingState.textContent = shown("Checking formats, duplicates and review items…");
   window.setTimeout(() => {
     hasRun = true;
     afterTab.disabled = false;
     renderResults();
     resultSection.hidden = false;
     selectView("after");
-    processingState.textContent = "Demo complete — review the cleaned preview and audit trail below.";
+    processingState.textContent = shown("Demo complete — review the cleaned preview and audit trail below.");
     runButton.disabled = false;
   }, 650);
 });
