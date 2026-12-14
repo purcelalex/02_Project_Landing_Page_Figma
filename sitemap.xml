@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://purcelalex.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/services</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/services"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/en/services</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/services"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/about"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/about"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/contact"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/contact"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/terms"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/en/terms</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/terms"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/data-cleaner-demo</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/data-cleaner-demo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/data-cleaner-demo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/data-cleaner-demo"/>
+  </url>
+  <url>
+    <loc>https://purcelalex.com/en/data-cleaner-demo</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://purcelalex.com/data-cleaner-demo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://purcelalex.com/en/data-cleaner-demo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://purcelalex.com/data-cleaner-demo"/>
+  </url>
+</urlset>
