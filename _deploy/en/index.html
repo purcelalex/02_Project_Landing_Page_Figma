@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PURCELALEX — web applications development</title>
+<link rel="icon" type="image/svg+xml" href="../logo-icon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://purcelalex.com/en/">
+<link rel="alternate" hreflang="ro" href="https://purcelalex.com/">
+<link rel="alternate" hreflang="en" href="https://purcelalex.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://purcelalex.com/">
+</head>
+<body>
+
+  <header>
+    <nav class="container">
+      <a href="index.html" class="logo">
+        <img class="logo-mark" src="../logo-iqon.svg" alt="">
+        <span class="logo-copy"><span class="logo-name">PURCELALEX</span><span class="logo-tagline">web applications development</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="data-cleaner-demo.html">Data Cleaner Demo</a></li>
+        <li><a href="https://formula.purcelalex.com/">Formula Generator</a></li>
+        <li><a href="https://dispatcher.purcelalex.com/" target="_blank" rel="noopener">Dispatcher Tool</a></li>
+        <li><a href="https://expenses.purcelalex.com/" target="_blank" rel="noopener">Expenses Manager</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a class="lang-switch" href="../index.html" lang="ro" hreflang="ro" aria-label="Versiunea în română">RO</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a href="contact.html" class="btn btn-primary">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <div class="eyebrow">Web applications development</div>
+        <h1>Code. Create. Innovate.<br>Expenses Manager&nbsp;app</h1>
+        <div class="hero-ctas hero-app">
+          <a href="https://expenses.purcelalex.com/" class="btn btn-primary" target="_blank" rel="noopener">Open Expenses Manager — free app</a>
+        </div>
+        <p>Expenses Manager is a free web app for your family budget.
+           Write an expense like a message and see how much money you have left.
+           It works on phone and computer, in Romanian, English and Russian, with no password to remember.</p>
+
+      </div>
+      <div class="hero-image">
+        <img src="../purcelalex.jpg" alt="Portrait" class="coach-photo">
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <h2>What I offer</h2>
+      <p class="services-intro">Three practical services for cleaner data, stronger websites, and more confident releases.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="icon"></div>
+          <h3>Data Cleaning</h3>
+          <p>Messy spreadsheets and documents turned into clean, usable data.</p>
+        </div>
+        <div class="card">
+          <div class="icon"></div>
+          <h3>Web Development</h3>
+          <p>Custom websites and web apps built clean, fast, and ready to scale.</p>
+          <p class="card-example">Example: <a href="https://expenses.purcelalex.com/" target="_blank" rel="noopener">Expenses Manager</a> — a family budget and expense tracking app (web and mobile, RO / EN / RU).</p>
+        </div>
+        <div class="card">
+          <div class="icon"></div>
+          <h3>QA Testing</h3>
+          <p>Thorough testing to catch bugs before your users do.</p>
+        </div>
+      </div>
+      <div class="services-animation" id="autoAnim" aria-label="Service workflow animation">
+        <div class="aa-top"><strong>How I work</strong><span class="aa-time">0:00 / 0:20</span><span class="aa-controls"><button class="aa-play" type="button" aria-label="Pause animation">Ⅱ</button><button class="aa-sound" type="button" aria-label="Enable ambient sound">🔇</button></span></div>
+        <canvas class="aa-canvas"></canvas>
+        <div class="aa-lines"><span class="aa-line">Data cleaning: structure and trust</span><span class="aa-line">Web development: clear digital experiences</span><span class="aa-line">Manual QA testing: confidence before launch</span></div>
+        <div class="aa-bar" style="height:3px;background:var(--orange);width:0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2>Send me a request</h2>
+        <p class="contact-sub">Send a message and I'll get back to you within a day.</p>
+
+        <form id="contact-form" action="mailto:purcelalex@outlook.com" method="POST" enctype="text/plain">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required placeholder="What would you like to talk about?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">Send message</button>
+          <div id="form-status" class="form-status" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Ready to get started?</h2>
+    <p>Send me a request. Explain your requirements. I'll provide you with a proposed solution.</p>
+    <a href="#contact" class="btn btn-primary">Contact</a>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 PURCELALEX</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a> ·
+        <a href="privacy.html">Privacy</a> ·
+        <a href="terms.html">Terms</a> ·
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../nav.js"></script>
+  <script src="../anim.js"></script>
+
+  <script src="../logo-align.js"></script>
+
+</body>
+</html>
